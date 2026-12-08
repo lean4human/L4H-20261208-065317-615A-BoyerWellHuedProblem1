@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both inequalities are strict. Theorem 5 treats n = 2k + 1 and Theorem 6 treats n ≥ 3k with k ≥ 2.",
+      "clause": "order-range",
+      "conclusion": "The characterization applies to every connected graph in the stated strict band.",
+      "definitions": "n is Fintype.card V. SimpleGraph supplies symmetry and irreflexivity.",
+      "dependencies": "Fintype.card and SimpleGraph.Connected come from Mathlib.",
+      "hypotheses": "Connectedness and the two strict inequalities match Problem 1 in §§3 and 5.",
+      "nonvacuity": "The smallest admissible pair is k = 3, n = 8. Take H to be K₃,₅ with one edge deleted. G = Hᶜ is connected because the two cliques are joined by that edge. Each 3-subset of the size-5 side has a perfect matching to the size-3 side because K₃,₃ with at most one edge deleted has a perfect matching.",
+      "quantifiers": "V is a finite vertex type, G is a finite simple graph on V, and k is a natural number.",
+      "scope_and_credit": "Geoffrey Boyer, Kirsti Kuenzel, Jeremy Lyle and Ryan Pellico posed the intermediate-order classification in 2025. The triangle-free complement and matching condition gives the TrureTuring solution. The fixed arXiv source leaves the intermediate range open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = k the prescribed order is 2k. At j = k + 1 it is 2k + 1. At and above χ(G), the whole vertex set is the unique inclusion-maximal j-colorable set. The sequence is recorded through χ(G).",
+      "clause": "well-hued-sequence",
+      "conclusion": "The paper uses independently chosen proper colorings of induced subgraphs. The sequence first reaches n at its (n − k)th term, so χ(G) = n − k. Its terms are 2j for 1 ≤ j ≤ k and j + k for k < j ≤ n − k.",
+      "definitions": "Maximal uses inclusion on vertex sets, and Colorable j means a proper coloring into Fin j.",
+      "dependencies": "Mathlib Maximal, SimpleGraph.Colorable, SimpleGraph.induce, and Set.ncard.",
+      "hypotheses": "G is in the stated band. G.induce S must be j-colorable and every strict superset fails that test.",
+      "nonvacuity": "For each positive j a maximal colorable vertex set exists in a finite graph because the empty set is colorable. The two sequence branches both occur in the band.",
+      "quantifiers": "For every positive j up to n − k and every vertex set S, test maximality independently.",
+      "scope_and_credit": "Geoffrey Boyer, Kirsti Kuenzel, Jeremy Lyle and Ryan Pellico posed the intermediate-order classification in 2025. The triangle-free complement and matching condition gives the TrureTuring solution. The fixed arXiv source leaves the intermediate range open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B has size n − k ≥ k + 2 throughout the band, so k-element test sets exist.",
+      "clause": "structural-characterization",
+      "conclusion": "H = Gᶜ is triangle-free and splits into A and B where |A| = k and B is independent. For each Y ⊆ B with |Y| = k, a cross matching in H covers exactly A ∪ Y. The equivalence proves necessity and sufficiency.",
+      "definitions": "CliqueFree 3 expresses triangle-freeness. B is Aᶜ. Each vertex of M.verts has exactly one M-neighbor by M.IsMatching. The endpoints are in opposite parts by disjointness and (x ∈ A ↔ y ∈ Y).",
+      "dependencies": "Target imports Mathlib coloring and matching. The cited TrureTuring result proves both directions for n ≥ 2k + 2 and uses the Tutte theorem. The frozen target and proof adapter compiled independently.",
+      "hypotheses": "The exact target retains connectedness and both bounds of the paper. The strict lower bound gives the upstream assumption n ≥ 2k + 2.",
+      "nonvacuity": "The smallest admissible pair is k = 3, n = 8. Take H to be K₃,₅ with one edge deleted. G = Hᶜ is connected because the two cliques are joined by that edge. Each 3-subset of the size-5 side has a perfect matching to the size-3 side because K₃,₃ with at most one edge deleted has a perfect matching.",
+      "quantifiers": "There exists one A, and the universal test runs over every Y ⊆ Aᶜ of size k. The matching can depend on Y.",
+      "scope_and_credit": "Geoffrey Boyer, Kirsti Kuenzel, Jeremy Lyle and Ryan Pellico posed the intermediate-order classification in 2025. The triangle-free complement and matching condition gives the TrureTuring solution. The fixed arXiv source leaves the intermediate range open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B has size n − k ≥ k + 2 throughout the band, so k-element test sets exist.",
+      "clause": "cross-matching",
+      "conclusion": "For each Y the matching saturates A ∪ Y and crosses the partition.",
+      "definitions": "CliqueFree 3 expresses triangle-freeness. B is Aᶜ. Each vertex of M.verts has exactly one M-neighbor by M.IsMatching. The endpoints are in opposite parts by disjointness and (x ∈ A ↔ y ∈ Y).",
+      "dependencies": "Target imports Mathlib coloring and matching. The cited TrureTuring result proves both directions for n ≥ 2k + 2 and uses the Tutte theorem. The frozen target and proof adapter compiled independently.",
+      "hypotheses": "The exact target retains connectedness and both bounds of the paper. The strict lower bound gives the upstream assumption n ≥ 2k + 2.",
+      "nonvacuity": "The smallest admissible pair is k = 3, n = 8. Take H to be K₃,₅ with one edge deleted. G = Hᶜ is connected because the two cliques are joined by that edge. Each 3-subset of the size-5 side has a perfect matching to the size-3 side because K₃,₃ with at most one edge deleted has a perfect matching.",
+      "quantifiers": "There exists one A, and the universal test runs over every Y ⊆ Aᶜ of size k. The matching can depend on Y.",
+      "scope_and_credit": "Geoffrey Boyer, Kirsti Kuenzel, Jeremy Lyle and Ryan Pellico posed the intermediate-order classification in 2025. The triangle-free complement and matching condition gives the TrureTuring solution. The fixed arXiv source leaves the intermediate range open.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "76896f1cec7dd80d07be9ea5f4cdd7703c06ed426d07ec6ec536aac5b89fbd4e",
+  "repository": "lean4human/L4H-20261208-065317-615A-BoyerWellHuedProblem1",
+  "reviewer_operation": "site-review-LgsVfmAsruWp5krJmihyvOxKjX3YEBjgxRezWlerNww",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 defines maximal induced colorability. Section 3, p. 16, gives Problem 1. Section 5, p. 23, repeats the same question as open. The sequence determines its chromatic number and all maximal orders, and the fixed TrureTuring theorem proves a structural characterization in the full interval. The two adjacent order regimes and the other questions in the paper have distinct scopes. Frozen bilingual prose has dropped math escapes, including in the color-count inequalities and the partition. The reviewed reading spells out those conditions and they agree with the exact Lean target.",
+  "source_digest": "7e405c7a5d2f66fc4ccabaec97fee5d892c6b5ce2d305f3b8466d92685b6f493",
+  "target_id": "proposition"
+}
