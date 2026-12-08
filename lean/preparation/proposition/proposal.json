@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let (G) be a finite connected simple graph on (n) vertices, and let (k) be a natural number with (2k+1<n<3k).",
+      "id": "order-range",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V] (G : SimpleGraph V) (k : ℕ),\n    G.Connected → 2 * k + 1 < Fintype.card V → Fintype.card V < 3 * k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The chromatic number of (G) is (n-k). For each (1le jle n-k), every vertex set maximal for induced (j)-colorability has size (2j) when (jle k) and (j+k) when (j>k). The resulting sequence is ((2,4,ldots,2k,2k+1,ldots,n)).",
+      "id": "well-hued-sequence",
+      "lean_fragment": "def BoyerProblemOne.HasSequence {V : Type} [Fintype V] (G : SimpleGraph V) (k : ℕ) : Prop :=\n  G.chromaticNumber = (↑(Fintype.card V - k) : ℕ∞) ∧\n    ∀ j : ℕ, 1 ≤ j → j ≤ Fintype.card V - k → ∀ S : Set V,\n      Maximal (fun T => (G.induce T).Colorable j) S →\n        S.ncard = if j ≤ k then 2 * j else j + k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The complement (H) of (G) is triangle-free and its vertex set can be partitioned as (Asqcup B), where (|A|=k) and (B) is independent in (H). For every (k)-element subset (Ysubseteq B), there is a matching of (H) with one endpoint of each edge in (A) and the other in (Y) that covers all vertices of (Acup Y).",
+      "id": "structural-characterization",
+      "lean_fragment": "      (BoyerProblemOne.HasSequence G k ↔\n        Gᶜ.CliqueFree 3 ∧ BoyerProblemOne.HasHallPartition Gᶜ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every (k)-element subset (Ysubseteq B), there is a matching of (H) with one endpoint of each edge in (A) and the other in (Y) that covers all vertices of (Acup Y).",
+      "id": "cross-matching",
+      "lean_fragment": "def BoyerProblemOne.HasHallPartition {V : Type} (H : SimpleGraph V) (k : ℕ) : Prop :=\n  ∃ A : Set V, A.ncard = k ∧ H.IsIndepSet Aᶜ ∧\n    ∀ Y : Set V, Y ⊆ Aᶜ → Y.ncard = k →\n      ∃ M : H.Subgraph, M.IsMatching ∧ M.verts = A ∪ Y ∧\n        ∀ ⦃x y : V⦄, M.Adj x y → (x ∈ A ↔ y ∈ Y)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dee3940953c5a99f4a6ece2586341855435b0a13",
+  "reading": {
+    "en": {
+      "contribution": "The paper uses independently chosen proper colorings of induced subgraphs. The sequence first reaches n at its (n − k)th term, so χ(G) = n − k. Its terms are 2j for 1 ≤ j ≤ k and j + k for k < j ≤ n − k. H = Gᶜ is triangle-free and splits into A and B where |A| = k and B is independent. For each Y ⊆ B with |Y| = k, a cross matching in H covers exactly A ∪ Y. These conditions characterize the full band in both directions.",
+      "credit": "Geoffrey Boyer, Kirsti Kuenzel, Jeremy Lyle and Ryan Pellico posed the intermediate-order classification in 2025. The triangle-free complement and matching condition gives the TrureTuring solution. The fixed arXiv source leaves the intermediate range open. The full proof is D5.S3.Combinatorics.Graph.Coloring.BoyerProblemOne.result at the fixed TrureTuring revision. https://github.com/the-omega-institute/trureturing/blob/d49d568a7ca457829398abfb5c1d430377f275e1/D5/S3/Combinatorics/Graph/Coloring/BoyerProblemOne.lean#L833-L838",
+      "motivation": "Problem 1 asks which connected well-hued graphs of intermediate order have the specified sequence. https://arxiv.org/html/2506.04993v1#Thmproblem1",
+      "statement": "Let (G) be a finite connected simple graph on (n) vertices, and let (k) be a natural number with (2k+1<n<3k). For a positive integer (j), a set (S) is maximal for induced (j)-colorability if (G[S]) admits a proper coloring with at most (j) colors and every strict superset of (S) fails that test. Each test can choose its own coloring. The graph is well-hued if all such maximal sets have a common size for each (j).\n\nProve that the following two conditions are equivalent.\n\n1. The chromatic number of (G) is (n-k). For each (1le jle n-k), every vertex set maximal for induced (j)-colorability has size (2j) when (jle k) and (j+k) when (j>k). The resulting sequence is ((2,4,ldots,2k,2k+1,ldots,n)).\n2. The complement (H) of (G) is triangle-free and its vertex set can be partitioned as (Asqcup B), where (|A|=k) and (B) is independent in (H). For every (k)-element subset (Ysubseteq B), there is a matching of (H) with one endpoint of each edge in (A) and the other in (Y) that covers all vertices of (Acup Y).",
+      "title": "Boyer, Kuenzel, Lyle and Pellico Problem 1 on well-hued graphs of intermediate order"
+    },
+    "zh": {
+      "contribution": "色数为 n − k。对每个 1 ≤ j ≤ n − k，所有按包含关系极大的 j 可着色诱导子图在 j ≤ k 时有 2j 个顶点，在 j > k 时有 j + k 个顶点。该条件等价于补图无三角形，且顶点集可分为 A ⊔ B，其中 |A| = k，B 为独立集。对任意 k 元子集 Y ⊆ B，补图中存在覆盖 A ∪ Y 的匹配，匹配边一端在 A，另一端在 Y。",
+      "credit": "Geoffrey Boyer, Kirsti Kuenzel, Jeremy Lyle and Ryan Pellico 于 2025 年提出原题。中间阶范围的双向刻画由 TrureTuring 在固定版本的 D5.S3.Combinatorics.Graph.Coloring.BoyerProblemOne.result 中证明。",
+      "motivation": "原论文问题 1 要求刻画阶数满足 2k + 1 < n < 3k、具有指定序列的有限连通良着色图。",
+      "statement": "设 (G) 是有 (n) 个顶点的有限连通简单图，(k) 为满足 (2k+1<n<3k) 的自然数。对正整数 (j)，如果诱导子图 (G[S]) 可用至多 (j) 种颜色正常着色，而 (S) 的每个真超集诱导的子图都不可如此着色，就称 (S) 对诱导 (j) 可着色性按包含关系极大。检验每个集合时可以重新着色。若对于每个 (j)，这类极大集合的大小都相同，则称 (G) 为良着色图（well-hued graph）。\n\n证明以下两个条件等价。\n\n1. (G) 的色数为 (n-k)。对每个 (1le jle n-k)，所有对诱导 (j) 可着色性按包含关系极大的顶点集，在 (jle k) 时大小为 (2j)，在 (j>k) 时大小为 (j+k)。所得序列为 ((2,4,ldots,2k,2k+1,ldots,n))。\n2. (G) 的补图 (H) 不含三角形，其顶点集可划分为 (Asqcup B)，其中 (|A|=k)，且 (B) 是 (H) 的独立集。对 (B) 中任意 (k) 元子集 (Y)，(H) 中都有一个覆盖 (Acup Y) 全部顶点的匹配，每条匹配边的一端在 (A)，另一端在 (Y)。",
+      "title": "Boyer、Kuenzel、Lyle 与 Pellico 问题 1：中间阶范围内的良着色图"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-065317-615A-BoyerWellHuedProblem1",
+  "review_scope": {
+    "boundary_cases": "Both inequalities are strict. Theorem 5 treats n = 2k + 1 and Theorem 6 treats n ≥ 3k with k ≥ 2.",
+    "correspondence": {
+      "conclusion": "H = Gᶜ is triangle-free and splits into A and B where |A| = k and B is independent. For each Y ⊆ B with |Y| = k, a cross matching in H covers exactly A ∪ Y.",
+      "correspondence": "The clauses account for the original domain, the complete sequence and both directions of the characterization.",
+      "definitions": "The paper uses independently chosen proper colorings of induced subgraphs. The sequence first reaches n at its (n − k)th term, so χ(G) = n − k. Its terms are 2j for 1 ≤ j ≤ k and j + k for k < j ≤ n − k.",
+      "hypotheses": "V is a finite vertex type, G is a finite simple graph on V, and k is a natural number. Both inequalities are strict. Theorem 5 treats n = 2k + 1 and Theorem 6 treats n ≥ 3k with k ≥ 2.",
+      "reviewer": "site-review-LgsVfmAsruWp5krJmihyvOxKjX3YEBjgxRezWlerNww",
+      "scope": "Geoffrey Boyer, Kirsti Kuenzel, Jeremy Lyle and Ryan Pellico posed the intermediate-order classification in 2025. The triangle-free complement and matching condition gives the TrureTuring solution. The fixed arXiv source leaves the intermediate range open.",
+      "source_statement": "Characterize all connected well-hued graphs with sequence (2, 4, …, 2k, 2k + 1, …, n(G)) where 2k + 1 < n(G) < 3k."
+    },
+    "dependencies": "Target imports Mathlib coloring and matching. The cited TrureTuring result proves both directions for n ≥ 2k + 2 and uses the Tutte theorem. The frozen target and proof adapter compiled independently.",
+    "domains": "V is a finite vertex type, G is a finite simple graph on V, and k is a natural number.",
+    "nonvacuity": "The smallest admissible pair is k = 3, n = 8. Take H to be K₃,₅ with one edge deleted. G = Hᶜ is connected because the two cliques are joined by that edge. Each 3-subset of the size-5 side has a perfect matching to the size-3 side because K₃,₃ with at most one edge deleted has a perfect matching.",
+    "preparer": "site-publication-dee3940953c5a99f4a6ece2586341855435b0a13",
+    "reviewer": "site-review-LgsVfmAsruWp5krJmihyvOxKjX3YEBjgxRezWlerNww",
+    "source_sha256": "7e405c7a5d2f66fc4ccabaec97fee5d892c6b5ce2d305f3b8466d92685b6f493",
+    "target_digest": "8eedb309eb89e4485404520dd8e36ef7f755616a27e0275b84e5a6d349b1f095"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Geoffrey Boyer",
+      "Kirsti Kuenzel",
+      "Jeremy Lyle",
+      "Ryan Pellico"
+    ],
+    "locator": "arXiv:2506.04993v1, §3, Problem 1, p. 16. Restatement in §5, p. 23. Definitions in §1, p. 1.",
+    "path": "README.md",
+    "prior_credit": "Boyer, Kuenzel, Lyle and Pellico pose the intermediate-order classification in Problem 1. Their Theorem 5 treats n = 2k + 1 and their Theorem 6 gives the clique and matching characterization for n ≥ 3k with k ≥ 2. TrureTuring proves the triangle-free complement and matching characterization for n ≥ 2k + 2 in BoyerProblemOne.result at d49d568a7ca457829398abfb5c1d430377f275e1.",
+    "revision": "dee3940953c5a99f4a6ece2586341855435b0a13",
+    "sha256": "7e405c7a5d2f66fc4ccabaec97fee5d892c6b5ce2d305f3b8466d92685b6f493"
+  },
+  "source_digest": "7e405c7a5d2f66fc4ccabaec97fee5d892c6b5ce2d305f3b8466d92685b6f493",
+  "sources": {
+    "README.md": {
+      "sha256": "7e405c7a5d2f66fc4ccabaec97fee5d892c6b5ce2d305f3b8466d92685b6f493"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex\nimport Mathlib.Combinatorics.SimpleGraph.Matching\n\n/-- The specified sequence, with one term per positive color count up to\nthe chromatic number. Each test for colorability is on the induced graph. -/\ndef BoyerProblemOne.HasSequence {V : Type} [Fintype V] (G : SimpleGraph V) (k : ℕ) : Prop :=\n  G.chromaticNumber = (↑(Fintype.card V - k) : ℕ∞) ∧\n    ∀ j : ℕ, 1 ≤ j → j ≤ Fintype.card V - k → ∀ S : Set V,\n      Maximal (fun T => (G.induce T).Colorable j) S →\n        S.ncard = if j ≤ k then 2 * j else j + k\n\n/-- A split of the vertices into a set of size k and an independent side,\nwith a cross matching to each k-element subset of the independent side. -/\ndef BoyerProblemOne.HasHallPartition {V : Type} (H : SimpleGraph V) (k : ℕ) : Prop :=\n  ∃ A : Set V, A.ncard = k ∧ H.IsIndepSet Aᶜ ∧\n    ∀ Y : Set V, Y ⊆ Aᶜ → Y.ncard = k →\n      ∃ M : H.Subgraph, M.IsMatching ∧ M.verts = A ∪ Y ∧\n        ∀ ⦃x y : V⦄, M.Adj x y → (x ∈ A ↔ y ∈ Y)\n\n/-- A structural characterization for Problem 1 of arXiv:2506.04993v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V) (k : ℕ),\n    G.Connected → 2 * k + 1 < Fintype.card V → Fintype.card V < 3 * k →\n      (BoyerProblemOne.HasSequence G k ↔\n        Gᶜ.CliqueFree 3 ∧ BoyerProblemOne.HasHallPartition Gᶜ k)\n",
+    "state": "preparing",
+    "target_digest": "8eedb309eb89e4485404520dd8e36ef7f755616a27e0275b84e5a6d349b1f095"
+  },
+  "target_id": "proposition"
+}
