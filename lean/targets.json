@@ -24,6 +24,30 @@
           "value": "这一刻画把所有颜色数下极大可着色诱导子图的阶数一致性，转化为补图的无三角形条件和匹配条件，覆盖论文两项分类定理之间的严格阶数范围。"
         }
       },
+      "review": {
+        "boundary_cases": "Both inequalities are strict. Theorem 5 treats n = 2k + 1 and Theorem 6 treats n ≥ 3k with k ≥ 2.",
+        "correspondence": {
+          "conclusion": "H = Gᶜ is triangle-free and splits into A and B where |A| = k and B is independent. For each Y ⊆ B with |Y| = k, a cross matching in H covers exactly A ∪ Y.",
+          "correspondence": "The clauses account for the original domain, the complete sequence and both directions of the characterization.",
+          "definitions": "The paper uses independently chosen proper colorings of induced subgraphs. The sequence first reaches n at its (n − k)th term, so χ(G) = n − k. Its terms are 2j for 1 ≤ j ≤ k and j + k for k < j ≤ n − k.",
+          "hypotheses": "V is a finite vertex type, G is a finite simple graph on V, and k is a natural number. Both inequalities are strict. Theorem 5 treats n = 2k + 1 and Theorem 6 treats n ≥ 3k with k ≥ 2.",
+          "reviewer": "site-review-LgsVfmAsruWp5krJmihyvOxKjX3YEBjgxRezWlerNww",
+          "scope": "Geoffrey Boyer, Kirsti Kuenzel, Jeremy Lyle and Ryan Pellico posed the intermediate-order classification in 2025. The triangle-free complement and matching condition gives the TrureTuring solution. The fixed arXiv source leaves the intermediate range open.",
+          "source_statement": "Characterize all connected well-hued graphs with sequence (2, 4, …, 2k, 2k + 1, …, n(G)) where 2k + 1 < n(G) < 3k."
+        },
+        "dependencies": "Target imports Mathlib coloring and matching. The cited TrureTuring result proves both directions for n ≥ 2k + 2 and uses the Tutte theorem. The frozen target and proof adapter compiled independently.",
+        "domains": "V is a finite vertex type, G is a finite simple graph on V, and k is a natural number.",
+        "evidence": {
+          "audit_sha256": "9778ccfe15f23e1da37e4271a9a245add4064ed2d200df5e734483e398020729",
+          "owner_pull_request": 1,
+          "proposal_sha256": "76896f1cec7dd80d07be9ea5f4cdd7703c06ed426d07ec6ec536aac5b89fbd4e"
+        },
+        "nonvacuity": "The smallest admissible pair is k = 3, n = 8. Take H to be K₃,₅ with one edge deleted. G = Hᶜ is connected because the two cliques are joined by that edge. Each 3-subset of the size-5 side has a perfect matching to the size-3 side because K₃,₃ with at most one edge deleted has a perfect matching.",
+        "preparer": "site-publication-dee3940953c5a99f4a6ece2586341855435b0a13",
+        "reviewer": "site-review-LgsVfmAsruWp5krJmihyvOxKjX3YEBjgxRezWlerNww",
+        "source_sha256": "7e405c7a5d2f66fc4ccabaec97fee5d892c6b5ce2d305f3b8466d92685b6f493",
+        "target_digest": "8eedb309eb89e4485404520dd8e36ef7f755616a27e0275b84e5a6d349b1f095"
+      },
       "source": {
         "authors": [
           "Geoffrey Boyer",
@@ -37,7 +61,7 @@
         "revision": "dee3940953c5a99f4a6ece2586341855435b0a13",
         "sha256": "7e405c7a5d2f66fc4ccabaec97fee5d892c6b5ce2d305f3b8466d92685b6f493"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8eedb309eb89e4485404520dd8e36ef7f755616a27e0275b84e5a6d349b1f095"
     }
   }
