@@ -9,5 +9,36 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-065317-615A-BoyerWellHuedProblem1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let (G) be a finite connected simple graph on (n) vertices, and let (k) be a natural number with (2k+1<n<3k). For a positive integer (j), a set (S) is maximal for induced (j)-colorability if (G[S]) admits a proper coloring with at most (j) colors and every strict superset of (S) fails that test. Each test can choose its own coloring. The graph is well-hued if all such maximal sets have a common size for each (j).\n\nProve that the following two conditions are equivalent.\n\n1. The chromatic number of (G) is (n-k). For each (1le jle n-k), every vertex set maximal for induced (j)-colorability has size (2j) when (jle k) and (j+k) when (j>k). The resulting sequence is ((2,4,ldots,2k,2k+1,ldots,n)).\n2. The complement (H) of (G) is triangle-free and its vertex set can be partitioned as (Asqcup B), where (|A|=k) and (B) is independent in (H). For every (k)-element subset (Ysubseteq B), there is a matching of (H) with one endpoint of each edge in (A) and the other in (Y) that covers all vertices of (Acup Y).",
+          "title": "Boyer, Kuenzel, Lyle and Pellico Problem 1 on well-hued graphs of intermediate order",
+          "value": "The characterization reduces uniformity across every positive color count and every maximal induced colorable set to a triangle test and a matching condition in the complement. It fills the strict order range between the two classifications in the paper."
+        },
+        "zh": {
+          "statement": "设 (G) 是有 (n) 个顶点的有限连通简单图，(k) 为满足 (2k+1<n<3k) 的自然数。对正整数 (j)，如果诱导子图 (G[S]) 可用至多 (j) 种颜色正常着色，而 (S) 的每个真超集诱导的子图都不可如此着色，就称 (S) 对诱导 (j) 可着色性按包含关系极大。检验每个集合时可以重新着色。若对于每个 (j)，这类极大集合的大小都相同，则称 (G) 为良着色图（well-hued graph）。\n\n证明以下两个条件等价。\n\n1. (G) 的色数为 (n-k)。对每个 (1le jle n-k)，所有对诱导 (j) 可着色性按包含关系极大的顶点集，在 (jle k) 时大小为 (2j)，在 (j>k) 时大小为 (j+k)。所得序列为 ((2,4,ldots,2k,2k+1,ldots,n))。\n2. (G) 的补图 (H) 不含三角形，其顶点集可划分为 (Asqcup B)，其中 (|A|=k)，且 (B) 是 (H) 的独立集。对 (B) 中任意 (k) 元子集 (Y)，(H) 中都有一个覆盖 (Acup Y) 全部顶点的匹配，每条匹配边的一端在 (A)，另一端在 (Y)。",
+          "title": "Boyer、Kuenzel、Lyle 与 Pellico 问题 1：中间阶范围内的良着色图",
+          "value": "这一刻画把所有颜色数下极大可着色诱导子图的阶数一致性，转化为补图的无三角形条件和匹配条件，覆盖论文两项分类定理之间的严格阶数范围。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Geoffrey Boyer",
+          "Kirsti Kuenzel",
+          "Jeremy Lyle",
+          "Ryan Pellico"
+        ],
+        "locator": "arXiv:2506.04993v1, §3, Problem 1, p. 16. Restatement in §5, p. 23. Definitions in §1, p. 1.",
+        "path": "README.md",
+        "prior_credit": "Boyer, Kuenzel, Lyle and Pellico pose the intermediate-order classification in Problem 1. Their Theorem 5 treats n = 2k + 1 and their Theorem 6 gives the clique and matching characterization for n ≥ 3k with k ≥ 2. TrureTuring proves the triangle-free complement and matching characterization for n ≥ 2k + 2 in BoyerProblemOne.result at d49d568a7ca457829398abfb5c1d430377f275e1.",
+        "revision": "dee3940953c5a99f4a6ece2586341855435b0a13",
+        "sha256": "7e405c7a5d2f66fc4ccabaec97fee5d892c6b5ce2d305f3b8466d92685b6f493"
+      },
+      "state": "preparing",
+      "target_digest": "8eedb309eb89e4485404520dd8e36ef7f755616a27e0275b84e5a6d349b1f095"
+    }
+  }
 }
